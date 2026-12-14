@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <p class="muted">Workflow runs read from the GitHub Actions API and stored in PostgreSQL.</p>
+  <div class="actions"><button class="btn btn-primary admin-only" id="sync-btn"><i data-lucide="refresh-cw"></i>Sync from GitHub</button></div>
+</div>
+<div id="pipeline-banner"></div>
+<div class="card flush" id="pipelines-table"></div>
+{% endblock %}

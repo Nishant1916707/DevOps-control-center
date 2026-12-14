@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <div class="filters">
+    <select id="flt-sev" aria-label="Filter by severity"><option value="">All severities</option><option>info</option><option>success</option><option>warning</option><option>error</option></select>
+    <select id="flt-cat" aria-label="Filter by category"><option value="">All categories</option><option>user</option><option>deployment</option><option>pipeline</option><option>health</option><option>system</option></select>
+  </div>
+</div>
+<div class="card flush" id="activity-table"></div>
+{% endblock %}

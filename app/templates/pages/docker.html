@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="banner banner-info"><i data-lucide="info"></i><span><strong>Container metrics.</strong> CPU and memory below belong to individual containers (from the Docker SDK). Metrics for the whole server are on the Server page.</span></div>
+<div id="docker-banner"></div>
+<div class="card flush" id="docker-table"></div>
+{% endblock %}

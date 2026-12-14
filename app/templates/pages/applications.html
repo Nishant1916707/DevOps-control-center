@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <p class="muted">Each application is probed over HTTP at its health endpoint. Results and uptime come from real checks.</p>
+  <div class="actions">
+    <button class="btn" id="check-all"><i data-lucide="heart-pulse"></i>Check all now</button>
+    <button class="btn btn-primary admin-only" id="add-app"><i data-lucide="plus"></i>Add application</button>
+  </div>
+</div>
+<div class="card flush" id="apps-table"></div>
+<dialog id="app-dialog">
+  <form id="app-form" class="dialog-form">
+    <h2>Add application</h2>
+    <label for="f-name">Name</label><input id="f-name" name="name" required maxlength="80">
+    <label for="f-url">Base URL</label><input id="f-url" name="base_url" placeholder="https://my-app.onrender.com" required>
+    <label for="f-path">Health endpoint path</label><input id="f-path" name="health_path" value="/api/health">
+    <label for="f-env">Environment</label>
+    <select id="f-env" name="environment"><option>production</option><option>staging</option><option>development</option></select>
+    <label for="f-desc">Description (optional)</label><input id="f-desc" name="description" maxlength="255">
+    <div class="form-error" id="app-form-error"></div>
+    <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button>
+      <button class="btn btn-primary" type="submit">Add application</button></div>
+  </form>
+</dialog>
+{% endblock %}

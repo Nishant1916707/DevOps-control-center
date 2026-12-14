@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="banners"></div>
+<section class="grid kpis" id="kpis"></section>
+<section class="card" id="delivery"></section>
+<section class="grid cols-3">
+  <div class="card"><h2>Application health</h2><div class="chart-box"><canvas id="chart-health"></canvas></div></div>
+  <div class="card"><h2>Deployments, last 7 days</h2><div class="chart-box"><canvas id="chart-deploys"></canvas></div></div>
+  <div class="card"><h2>Host CPU and memory</h2><div class="chart-box"><canvas id="chart-system"></canvas></div></div>
+</section>
+<section class="grid cols-2">
+  <div class="card"><h2>System status</h2><div id="components"></div></div>
+  <div class="card"><h2>Recent activity</h2><div id="recent"></div></div>
+</section>
+{% endblock %}

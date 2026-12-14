@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <div class="filters">
+    <select id="flt-env" aria-label="Filter by environment"><option value="">All environments</option><option>production</option><option>staging</option><option>development</option></select>
+    <select id="flt-status" aria-label="Filter by status"><option value="">All statuses</option><option>success</option><option>failed</option><option>in_progress</option><option>pending</option><option>rolled_back</option></select>
+  </div>
+  <div class="actions"><button class="btn btn-primary admin-only" id="add-dep"><i data-lucide="plus"></i>Record deployment</button></div>
+</div>
+<div class="card flush" id="dep-table"></div>
+<div class="pager" id="dep-pager"></div>
+<dialog id="dep-dialog">
+  <form id="dep-form" class="dialog-form">
+    <h2>Record deployment</h2>
+    <p class="muted small">Adds an entry to the deployment history. It does not deploy anything by itself.</p>
+    <label for="d-app">Application</label><select id="d-app" name="application_id" required></select>
+    <label for="d-env">Environment</label>
+    <select id="d-env" name="environment"><option>production</option><option>staging</option><option>development</option></select>
+    <label for="d-ver">Version</label><input id="d-ver" name="version" placeholder="1.4.2" required maxlength="64">
+    <label for="d-sha">Commit id</label><input id="d-sha" name="commit_sha" placeholder="a1b2c3d" required maxlength="40">
+    <label for="d-status">Status</label>
+    <select id="d-status" name="status"><option>success</option><option>failed</option><option>in_progress</option><option>pending</option></select>
+    <label for="d-logs">Logs (optional)</label><textarea id="d-logs" name="logs" rows="4"></textarea>
+    <div class="form-error" id="dep-form-error"></div>
+    <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button>
+      <button class="btn btn-primary" type="submit">Save deployment</button></div>
+  </form>
+</dialog>
+<dialog id="log-dialog"><div class="dialog-form"><h2 id="log-title">Deployment logs</h2><pre id="log-body" class="logs"></pre>
+  <div class="dialog-actions"><button class="btn btn-ghost" data-close>Close</button></div></div></dialog>
+{% endblock %}

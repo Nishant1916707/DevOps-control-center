@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid cols-2" id="settings-grid"></section>
+<section class="grid cols-2">
+  <div class="card"><h2>Theme</h2>
+    <label for="theme-select">Appearance</label>
+    <select id="theme-select"><option value="dark">Dark (default)</option><option value="contrast">High contrast</option></select>
+    <p class="muted small">Saved in this browser only.</p></div>
+  <div class="card"><h2>Change password</h2>
+    <form id="pw-form">
+      <label for="pw-cur">Current password</label><input id="pw-cur" type="password" autocomplete="current-password" required>
+      <label for="pw-new">New password (10+ characters)</label><input id="pw-new" type="password" autocomplete="new-password" minlength="10" required>
+      <div class="form-error" id="pw-error"></div>
+      <button class="btn btn-primary" type="submit">Update password</button>
+    </form></div>
+</section>
+{% endblock %}
